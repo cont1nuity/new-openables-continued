@@ -196,6 +196,19 @@ NOP.T_SPELL_BY_NAME = { -- [itemID] = {{count_to_use,priority},{"sub-Zone",...},
   [237596] = {{1,PRI_REP},nil,nil}, -- Silken Offering
   [237584] = {{1,PRI_REP},nil,nil}, -- Voidglass Contaminant
   [237600] = {{1,PRI_REP},nil,nil}, -- Yearning Cursemark
+
+  --12.0
+  --Tier Tokens
+  [249347] = {{1,PRI_REP},nil,nil}, -- "Riftbloom"
+  [249351] = {{1,PRI_REP},nil,nil}, -- "Hungering Nullcore"
+  [249355] = {{1,PRI_REP},nil,nil}, -- "Fanatical Nullcore"
+  [249359] = {{1,PRI_REP},nil,nil}, -- "Corrupted Nullcore"
+  [249363] = {{1,PRI_REP},nil,nil}, -- "Unraveled Nullcore"
+  [270910] = {{1,PRI_REP},nil,nil}, -- "Idol of Sseratus"
+  [270914] = {{1,PRI_REP},nil,nil}, -- "Effigy of Hethiss"
+  [270918] = {{1,PRI_REP},nil,nil}, -- "Relic of Dambala"
+  [270922] = {{1,PRI_REP},nil,nil}, -- "Remnant of Hakkar"
+  [270926] = {{1,PRI_REP},nil,nil}, -- "Icon of Mot'amra"
 }
 NOP.T_RECIPES = { -- [ItemId] = {{count_to_use,priority}, "gsub regex" | tooltip-line-number,{"sub-Zone",...},{[mapID]=true,...}, factionID}, item tooltip template only text to 1st match is compared, that mean all items of same school would be looked up.
   [153135] = {{1,PRI_TOKEN},4,nil,nil}, -- Unsullied Cloth Robes, why Blizzard did put in type of armor?
@@ -276,6 +289,29 @@ NOP.T_DISENCHANT_ITEMS = { -- [itemID] = {{count_to_use,priority},{"sub-Zone",..
 NOP.T_ITEMS = { -- [itemID] = {{count_to_use,priority},{"sub-Zone",...},{[mapID]=true,...},auraID}, table for opening/use item by itemID, when is no possible to check for any common text
   -- Midnight
   [268297] = {{1,PRI_OPEN},nil,nil}, -- Rattling Bag o' Gold
+  [260427] = {{1,PRI_OPEN},nil,nil}, -- Nahuut's Second-Favorite Chew Toy
+  [260439] = {{1,PRI_OPEN},nil,nil}, -- Silence and Shadow Champion's Badge
+  [264652] = {{1,PRI_OPEN},nil,nil}, -- Delver's Pouch of Voidlight Marl
+  [280458] = {{1,PRI_OPEN},nil,nil}, -- Delver's Corroded Pouch of Undercoin
+  [279382] = {{2,PRI_OPEN},nil,nil}, -- Venom-Cursed Fragment
+  [285801] = {{3,PRI_OPEN},nil,nil}, -- Heroic Soul Fragment
+  [284159] = {{1,PRI_OPEN},nil,nil}, -- Libram of the Matriarch
+  -- Crests
+  [265790] = {{1,PRI_OPEN},nil,nil}, -- Cache of Mistcrests
+  [269856] = {{1,PRI_OPEN},nil,nil}, -- Bundle of Adventurer Mistcrests
+  [269857] = {{1,PRI_OPEN},nil,nil}, -- Satchel of Champion Mistcrests
+  [269858] = {{1,PRI_OPEN},nil,nil}, -- Pack of Hero Mistcrests
+  [269859] = {{1,PRI_OPEN},nil,nil}, -- Pouch of Veteran Mistcrests
+  [269864] = {{1,PRI_OPEN},nil,nil}, -- Triumphant Satchel of Champion Mistcrests
+  [269865] = {{1,PRI_OPEN},nil,nil}, -- Celebratory Pack of Hero Mistcrests
+  [269866] = {{1,PRI_OPEN},nil,nil}, -- Glorious Cluster of Myth Mistcrests
+  [269867] = {{1,PRI_OPEN},nil,nil}, -- Venerable Satchel of Veteran Mistcrests
+  [280732] = {{1,PRI_OPEN},nil,nil}, -- Warbound Pack of Hero Mistcrests
+  [280734] = {{1,PRI_OPEN},nil,nil}, -- Warbound Pack of Champion Mistcrests
+  [280737] = {{1,PRI_OPEN},nil,nil}, -- Warbound Pack of Veteran Mistcrests
+  [274069] = {{1,PRI_OPEN},nil,nil}, -- Warbound Pack of Hero Dawncrests
+  [274070] = {{1,PRI_OPEN},nil,nil}, -- Warbound Pack of Champion Dawncrests
+  [274071] = {{1,PRI_OPEN},nil,nil}, -- Warbound Pack of Veteran Dawncrests
 
   -- Recurring events
   [ 45072] = {{1,PRI_OPEN},nil,nil}, -- Brightly Colored Egg

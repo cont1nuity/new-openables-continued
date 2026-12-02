@@ -1,4 +1,4 @@
-local MAJOR, MINOR = "LibQuestItem-1.0", tonumber("31") or 999 -- ES increased version to take over all older instances
+local MAJOR, MINOR = "LibQuestItem-1.0", tonumber("32") or 999 -- ES increased version to take over all older instances
 local LibQuestItem = LibStub:NewLibrary(MAJOR, MINOR)
 
 if not LibQuestItem then return end -- no need to update
@@ -136,7 +136,10 @@ local function ScanBags()
 			for slotid = 1, size do
 				local itemId = GetContainerItemID(bagid, slotid)
 				local isQuestItem, questId, isActive = GetContainerItemQuestInfo(bagid, slotid)
-				
+				if type(isQuestItem) == "table" then -- C_Container version returns ItemQuestInfo table, a bare table is always truthy
+					isQuestItem, questId, isActive = isQuestItem.isQuestItem, isQuestItem.questID, isQuestItem.isActive
+				end
+
 				if itemId and (isQuestItem or IsQuestItem(itemId)) then
 					questItems[itemId] = true
 					--Usable?
@@ -183,8 +186,7 @@ local function ScanQuestLog()
 			questItems[itemId] = true
 			usableQuestItems[itemId] = GetItemSpell(itemId) or true
 			activeQuestItems[itemId] = true
-			questItemText[itemId] = C_QuestLog.GetInfo(questIndex)
-      questItemText[itemId] = questItemText[itemId][title]
+			questItemText[itemId] = C_QuestLog.GetInfo(questIndex).title
 		end
 		
 		--Required items (to complete quest). The player may not actually have this item (yet).

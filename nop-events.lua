@@ -74,6 +74,7 @@ function NOP:InitEvents()
   self:RegisterEvent("PLAYER_ENTERING_WORLD","ZONE_CHANGED") -- Loading screen
   self:RegisterEvent("ACTIONBAR_UPDATE_COOLDOWN") -- cooldown for quest bar
   self:RegisterEvent("QUEST_ACCEPTED") -- update Quest Bar if any item starting quest is placed on it
+  self:RegisterEvent("QUEST_REMOVED","QUEST_ACCEPTED") -- active-only filter must drop items of abandoned/turned-in quests
   self:RegisterEvent("UI_ERROR_MESSAGE") -- blacklist some messages when items and spells are loaded from cache
   self:RegisterEvent("GARRISON_LANDINGPAGE_SHIPMENTS") -- herald notify
 end

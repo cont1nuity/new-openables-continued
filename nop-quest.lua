@@ -254,11 +254,13 @@ function NOP:QBUpdate() -- update all buttons on quest bar
   self:QBReset() -- clear and hide all buttons on quest bar
   if not (self.QB:IsShown() or self.QB:IsVisible()) then self.QB:Show() end
   local i = 1
-  for itemID, _ in pairs(LIB_QUESTITEM.startsQuestItems) do -- place all items starting quests
-    if not (LIB_QUESTITEM.activeQuestItems[itemID] or NOP.AceDB.profile.T_BLACKLIST_Q[itemID] or T_BLACKLIST_Q[itemID]) then self:QBButtonAdd(i, itemID); i = i + 1 end
+  for itemID, questID in pairs(LIB_QUESTITEM.startsQuestItems) do -- place all items starting quests
+    local done = (type(questID) == "number") and C_QuestLog.IsQuestFlaggedCompleted(questID) and not C_QuestLog.IsRepeatableQuest(questID) -- tooltip-detected starters have no questID, can't check them
+    if not (done or LIB_QUESTITEM.activeQuestItems[itemID] or NOP.AceDB.profile.T_BLACKLIST_Q[itemID] or T_BLACKLIST_Q[itemID]) then self:QBButtonAdd(i, itemID); i = i + 1 end
   end
   for itemID, _ in pairs(LIB_QUESTITEM.usableQuestItems) do -- place all usable items
-    if not (LIB_QUESTITEM.startsQuestItems[itemID] or NOP.AceDB.profile.T_BLACKLIST_Q[itemID] or T_BLACKLIST_Q[itemID]) then self:QBButtonAdd(i, itemID); i = i + 1 end -- this item is already on bar
+    local inactive = NOP.AceDB.profile.questActiveOnly and not (LIB_QUESTITEM.activeQuestItems[itemID] or LIB_QUESTITEM.questItemText[itemID]) -- not a special or objective item of a quest in log
+    if not (inactive or LIB_QUESTITEM.startsQuestItems[itemID] or NOP.AceDB.profile.T_BLACKLIST_Q[itemID] or T_BLACKLIST_Q[itemID]) then self:QBButtonAdd(i, itemID); i = i + 1 end -- this item is already on bar
   end
   if (i > 1) then -- have at least one item on quest bar
     if not self.qbKBIndex then -- no button has hot-key assigned
@@ -278,9 +280,9 @@ function NOP:QBSkin() -- skin buttons on quest bar
   for i = 1, #self.QB.buttons do self:ButtonSkin(self.QB.buttons[i],NOP.AceDB.profile.skinButton) end
 end
 function NOP:QBQuestAccept() -- refresh items on Quest Items Bar when quest is accepted, some items can change state, but bags get not update event!
-  if not (self.LQI and self.QB and self.QB.refreshBar) then return end -- nothing to do
+  if not (self.QB and (self.QB.refreshBar or NOP.AceDB.profile.questActiveOnly)) then return end -- nothing to do
   if self:inCombat() then self:TimerFire("QBQuestAccept", P.TIMER_IDLE); return end
-  self.LQI:Scan()
+  LIB_QUESTITEM:ITEMS_UPDATED() -- deferred ~1s rescan via the same path as BAG_UPDATE, gives bag quest info time to settle
 end
 function NOP:QBAutoQuestTimer(ptype,qID)
   if self:inCombat() then self:TimerFire("QBAutoQuestTimer", P.TIMER_IDLE,ptype,qID); return end

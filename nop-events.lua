@@ -43,6 +43,7 @@ local TIMER_IDLE = P.TIMER_IDLE; assert(TIMER_IDLE ~= nil,'TIMER_IDLE')
 local TIMER_RECHECK = P.TIMER_RECHECK; assert(TIMER_RECHECK ~= nil,'TIMER_RECHECK')
 local BUTTON_FRAME = P.BUTTON_FRAME; assert(BUTTON_FRAME ~= nil,'BUTTON_FRAME')
 local MACRO_PICKLOCK = P.MACRO_PICKLOCK; assert(MACRO_PICKLOCK ~= nil,'MACRO_PICKLOCK')
+local SKILL_LOCKPICKING = P.SKILL_LOCKPICKING -- nil on Cata+ clients
 local NOP_TITLE = P.NOP_TITLE; assert(NOP_TITLE ~= nil,'NOP_TITLE')
 local NOP_VERSION = P.NOP_VERSION; assert(NOP_VERSION ~= nil,'NOP_VERSION')
 --
@@ -52,6 +53,7 @@ function NOP:InitEvents()
   self:RegisterEvent("SPELLS_CHANGED","PLAYER_LEVEL_UP") -- same as for spellbook
   -- these triggers bag rescan
   self:RegisterEvent("BAG_UPDATE","BAG_UPDATE")
+  if SKILL_LOCKPICKING then self:RegisterEvent("SKILL_LINES_CHANGED","PLAYER_LEVEL_UP") end -- pre-Cata Lockpicking skill-ups
   self:RegisterEvent("BAG_UPDATE_DELAYED","BAG_UPDATE")
   self:RegisterEvent("MAIL_CLOSED","BAG_UPDATE")
   self:RegisterEvent("UNIT_INVENTORY_CHANGED","BAG_UPDATE")

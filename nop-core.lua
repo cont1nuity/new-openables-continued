@@ -62,6 +62,7 @@ local RGB_RED = P.RGB_RED; assert(RGB_RED ~= nil,'RGB_RED')
 local RGB_YELLOW = P.RGB_YELLOW; assert(RGB_YELLOW ~= nil,'RGB_YELLOW')
 local SHIPYARD_ANNOUNCE = P.SHIPYARD_ANNOUNCE; assert(SHIPYARD_ANNOUNCE ~= nil,'SHIPYARD_ANNOUNCE')
 local SPELL_PICKLOCK = P.SPELL_PICKLOCK; assert(SPELL_PICKLOCK ~= nil,'SPELL_PICKLOCK')
+local SKILL_LOCKPICKING = P.SKILL_LOCKPICKING -- nil on Cata+ clients
 local TALENT_ANNOUNCE = P.TALENT_ANNOUNCE; assert(TALENT_ANNOUNCE ~= nil,'TALENT_ANNOUNCE')
 local TOGO_ANNOUNCE = P.TOGO_ANNOUNCE; assert(TOGO_ANNOUNCE ~= nil,'TOGO_ANNOUNCE')
 --local TOOLTIP_ITEM = P.TOOLTIP_ITEM; assert(TOOLTIP_ITEM ~= nil,'TOOLTIP_ITEM')
@@ -256,6 +257,12 @@ function NOP:SpellLoad() -- load spell patterns
 end
 function NOP:PickLockUpdate() -- rogue picklocking
   if IsPlayerSpell(SPELL_PICKLOCK) then -- have it in spellbook?
+    if SKILL_LOCKPICKING then
+      local info = C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID(SKILL_LOCKPICKING) -- nil until Lockpicking is trained
+      self.pickLockLevel = info and info.rank
+      self.pickLockSpell = GetSpellInfo(SPELL_PICKLOCK)
+      return
+    end
     local lines = NOP:GetTooltipLinesBySpellID(SPELL_PICKLOCK) -- Fills the tooltip with information about a spell specified by ID
     local count = #lines
     if count > 3 then

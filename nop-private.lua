@@ -81,6 +81,7 @@ P.QB_NAME = ADDON.."_QB_"
 --P.TOOLTIP_SPELL = ADDON.."_TOOLTIP_SPELL"
 --P.TOOLTIP_SCAN = ADDON.."_TOOLTIP_SCAN"
 P.SPELL_PICKLOCK = 1804
+P.SKILL_LOCKPICKING = select(4, GetBuildInfo()) < 40000 and 633 or nil -- pre-Cata Lockpicking skill line, Pick Lock tooltip has no level there; nil = read level from tooltip
 P.AURA_MINERS_COFFEE = 176049 -- applied by Miner's cofee item could have 5 stacks past 6.1 wow version
 P.RO_SHIPYARD = 128373 -- Rush Orders: Shipyards in Garrison always get lower priority
 P.CB_CVAR = "colorblindMode"

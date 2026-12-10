@@ -140,12 +140,15 @@ function NOP:GetTooltipLinesBySpellID(spellID)
   return NOP:GetLinesFromTooltipData(tooltipData)
 end
 local tItemRetry = {}
+local MAX_LOAD_TRIES = 5 -- items unknown to this client (retail IDs on Classic/Forever) never resolve; stop querying them
+local tItemTries = {}
 function NOP:ItemLoad() -- load template item tooltips
   local itemRetry = nil
   self:Profile(true)
   local nCB = tonumber(GetCVar(CB_CVAR)) -- if colorblind mode activated then on 2nd line there is extra info
   for itemID, data in pairs(NOP.T_RECIPES) do
-    if not T_RECIPES_FIND[itemID] then -- need fill pattern
+    if not T_RECIPES_FIND[itemID] and (tItemTries[itemID] or 0) < MAX_LOAD_TRIES then -- need fill pattern
+      tItemTries[itemID] = (tItemTries[itemID] or 0) + 1
       local name = GetItemInfo(itemID) -- query or fill client side cache
       if type(name) ~= 'string' or name == '' then -- item has no info on client side yet, let wait for server
         if VALIDATE then
@@ -213,6 +216,7 @@ function NOP:ItemLoad() -- load template item tooltips
           --self.itemFrame = self:TooltipCreate(TOOLTIP_ITEM) -- empty tooltip I just throw out old one. Workaround for bad tooltip frame init damn Blizzard!
         end
       end
+      if T_RECIPES_FIND[itemID] then tItemTries[itemID] = nil end -- resolved, so LOOT_SPEC reloads get a fresh budget
     end
   end
   self:Profile(false)
@@ -221,12 +225,14 @@ function NOP:ItemLoad() -- load template item tooltips
 end
 local spellLoaded = {}
 local tSpellRetry = {}
+local tSpellTries = {}
 local T_SPELL_BY_NAME = NOP.T_SPELL_BY_NAME; assert(T_SPELL_BY_NAME ~= nil,'T_SPELL_BY_NAME')
 function NOP:SpellLoad() -- load spell patterns
   local spellRetry = nil
   self:Profile(true)
   for itemID,data in pairs(T_SPELL_BY_NAME) do
-    if not spellLoaded[itemID] then -- not in local cache yet
+    if not spellLoaded[itemID] and (tSpellTries[itemID] or 0) < MAX_LOAD_TRIES then -- not in local cache yet
+      tSpellTries[itemID] = (tSpellTries[itemID] or 0) + 1
       local name = GetItemInfo(itemID) -- 1st fetch item into cache
       if type(name) ~= 'string' or name == '' then
         if VALIDATE then
@@ -246,7 +252,7 @@ function NOP:SpellLoad() -- load spell patterns
           spellRetry = itemID
         end
       end
-    else
+    elseif spellLoaded[itemID] then
       local spell = spellLoaded[itemID]
       T_SPELL_FIND[spell] = T_SPELL_BY_NAME[itemID]
     end

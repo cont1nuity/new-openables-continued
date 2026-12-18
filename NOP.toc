@@ -1,4 +1,4 @@
-## Interface: 120107, 120200, 16002
+## Interface: 120107, 120200, 16001, 16002
 ## Title: New |cffffff88Openables|r
 ## Author: cont1nuity (previous maintainers/creators: srhinos, PeknaMrcha alias EduardCurse alias Edik)
 ## Version: @project-version@
